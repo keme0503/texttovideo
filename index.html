@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Video Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Text to Video Generator</h1>
+            <p class="subtitle">Transform your text into engaging animated videos</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls-section">
+                <div class="input-group">
+                    <label for="textInput">Enter Your Text</label>
+                    <textarea 
+                        id="textInput" 
+                        placeholder="Type your message here..."
+                        rows="4"
+                    >Welcome to Text to Video Generator!</textarea>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="input-group">
+                        <label for="animationStyle">Animation Style</label>
+                        <select id="animationStyle">
+                            <option value="fade">Fade In</option>
+                            <option value="slide">Slide In</option>
+                            <option value="typewriter">Typewriter</option>
+                            <option value="zoom">Zoom In</option>
+                            <option value="bounce">Bounce</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="duration">Duration (seconds)</label>
+                        <input type="number" id="duration" min="2" max="30" value="5">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fontSize">Font Size</label>
+                        <input type="number" id="fontSize" min="20" max="120" value="48">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="textColor">Text Color</label>
+                        <input type="color" id="textColor" value="#ffffff">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bgColor">Background Color</label>
+                        <input type="color" id="bgColor" value="#6366f1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fontFamily">Font Style</label>
+                        <select id="fontFamily">
+                            <option value="Inter">Inter</option>
+                            <option value="Poppins">Poppins</option>
+                            <option value="Arial">Arial</option>
+                            <option value="Georgia">Georgia</option>
+                            <option value="Courier New">Courier New</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="btn-primary">
+                    <span class="btn-text">Generate Video</span>
+                    <span class="btn-loader" style="display: none;"></span>
+                </button>
+            </div>
+
+            <div class="preview-section">
+                <div class="preview-container">
+                    <canvas id="previewCanvas"></canvas>
+                    <video id="previewVideo" controls style="display: none;"></video>
+                    <div id="placeholderText" class="placeholder">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        <p>Your video will appear here</p>
+                    </div>
+                </div>
+
+                <div id="progressContainer" class="progress-container" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="progressBar" class="progress-fill"></div>
+                    </div>
+                    <p id="progressText" class="progress-text">Generating video...</p>
+                </div>
+
+                <button id="downloadBtn" class="btn-secondary" style="display: none;">
+                    Download Video
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Created with HTML, CSS & JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
